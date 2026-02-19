@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио | Артём Кулябин</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="#home">Главная</a>
+            <div class="dropdown">
+                <a href="#games" class="dropbtn">Мини-игры <i class="fa fa-caret-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="#games" onclick="showGame('rpg-todo')">⚔️ RPG Квесты</a>
+                    <a href="#games" onclick="showGame('clicker')">Кликер</a>
+                    <a href="#games" onclick="showGame('generator')">Генератор</a>
+                    <a href="#games" onclick="showGame('guess')">Угадай число</a>
+                    <a href="#games" onclick="showGame('reaction')">Реакция</a>
+                    <a href="#games" onclick="showGame('tictactoe')">Крестики-нолики</a>
+                    <a href="#games" onclick="showGame('maze')">Лабиринт</a>
+                </div>
+            </div>
+            <a href="#skills">Навыки</a>
+            <a href="#contacts">Связь</a>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="hero">
+            <img src="https://ui-avatars.com/api/?name=Artem&background=0D8ABC&color=fff" alt="Аватар">
+            <h1>Привет, я <span class="name-highlight">Артём Кулябин</span></h1>
+            <p>Будущий программист из Павлодара.</p>
+        </section>
+
+        <section id="games">
+            <h2>Игровой зал</h2>
+
+            <div id="rpg-todo" class="game-container" style="display:none;">
+                <h3>⚔️ RPG Quest Log</h3>
+                <div class="char-card" style="background: #2d3748; color: white; padding: 15px; border-radius: 15px; margin-bottom: 20px; text-align: left;">
+                    <h4 id="display-name">Загрузка...</h4>
+                    <p>Уровень: <span id="char-level">1</span></p>
+                    <div class="bar" style="background: #444; height: 12px;"><div id="xp-fill" class="fill" style="width: 0%; background: #eab308;"></div></div>
+                    <p style="font-size: 0.8rem;"><span id="current-xp">0</span> / <span id="next-level-xp">100</span> XP</p>
+                </div>
+
+                <div class="quest-inputs" style="margin-bottom: 20px;">
+                    <input type="text" id="task-name" placeholder="Название задачи...">
+                    <select id="task-diff" style="width: 100%; padding: 10px; margin: 5px 0; border-radius: 8px;">
+                        <option value="10">Легко (+10 XP)</option>
+                        <option value="30">Средне (+30 XP)</option>
+                        <option value="50">Сложно (+50 XP)</option>
+                    </select>
+                    <button onclick="addNewTask()" class="btn" style="background: #eab308; color: black;">Добавить квест</button>
+                </div>
+
+                <div id="active-tasks-list" style="text-align: left;"></div>
+                <hr>
+                <div id="completed-tasks-list" style="text-align: left; opacity: 0.6;"></div>
+                <button onclick="resetRPG()" class="btn btn-reset" style="margin-top: 15px;">Сбросить героя</button>
+            </div>
+            
+            <div id="clicker" class="game-container">
+                <h3>Кликер</h3>
+                <p>Счет: <span id="score">0</span> | Рекорд: <span id="high-score">0</span></p>
+                <p>Время: <span id="timer">30</span></p>
+                <button id="click-btn" class="btn">КЛИК!</button>
+                <button onclick="resetClicker()" class="btn btn-reset">Сброс</button>
+            </div>
+
+            <div id="generator" class="game-container" style="display:none;">
+                <h3>Генератор приключений 🏰 ⚔️</h3>
+                <div class="current-adventure">
+                    <strong>Текущее приключение:</strong>
+                    <p id="adventure-text">Нажмите кнопку ниже...</p>
+                </div>
+                <div class="controls">
+                    <button onclick="generateAdventure()" class="btn">Сгенерировать</button>
+                    <button onclick="clearAdventureHistory()" class="btn btn-blue">Очистить историю</button>
+                </div>
+                <div id="adventure-history-list"></div>
+            </div>
+
+            <div id="guess" class="game-container" style="display:none;">
+                <h3>Угадай число (1-100)</h3>
+                <p>Попыток осталось: <span id="attempts">10</span></p>
+                <input type="number" id="guess-input" placeholder="?">
+                <button onclick="checkGuess()" class="btn">Проверить</button>
+                <p id="guess-message"></p>
+                <button onclick="resetGuessGame()" class="btn btn-reset">Заново</button>
+            </div>
+
+            <div id="reaction" class="game-container" style="display:none;">
+                <h3>Тест реакции</h3>
+                <p>Нажатий: <span id="react-score">0</span> | Время: <span id="react-timer">30</span> сек.</p>
+                <div id="reaction-area">
+                    <button id="target" class="btn" style="display:none; position: absolute;">ЖМИ!</button>
+                    <p id="react-hint">Нажми "Старт", чтобы кнопка начала бегать!</p>
+                </div>
+                <button onclick="startReactionGame()" class="btn">Старт</button>
+            </div>
+
+            <div id="tictactoe" class="game-container" style="display:none;">
+                <h3>Крестики-нолики</h3>
+                <p id="ttt-status">Игрок: 0 | Бот: 0</p>
+                <div class="ttt-grid">
+                    <div class="cell" onclick="makeMove(0)"></div>
+                    <div class="cell" onclick="makeMove(1)"></div>
+                    <div class="cell" onclick="makeMove(2)"></div>
+                    <div class="cell" onclick="makeMove(3)"></div>
+                    <div class="cell" onclick="makeMove(4)"></div>
+                    <div class="cell" onclick="makeMove(5)"></div>
+                    <div class="cell" onclick="makeMove(6)"></div>
+                    <div class="cell" onclick="makeMove(7)"></div>
+                    <div class="cell" onclick="makeMove(8)"></div>
+                </div>
+                <button onclick="resetTTT()" class="btn btn-reset">Очистить поле</button>
+            </div>
+
+            <div id="maze" class="game-container" style="display:none;">
+                <h3>Лабиринт 🧭</h3>
+                <p>Таймер: <span id="maze-timer">0</span> сек.</p>
+                <div id="maze-container"></div>
+                <button onclick="initMaze()" class="btn">Перезагрузить уровень</button>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Навыки</h2>
+            <div class="skills-grid">
+                <div class="skill-item"><span>HTML/CSS</span><div class="bar"><div class="fill" style="width: 80%;"></div></div></div>
+                <div class="skill-item"><span>JS/Logic</span><div class="bar"><div class="fill" style="width: 50%;"></div></div></div>
+            </div>
+        </section>
+
+        <section id="contacts">
+            <h2>Связь</h2>
+            <div class="contact-box">
+                <form id="contactForm">
+                    <input type="text" placeholder="Имя" required>
+                    <input type="email" placeholder="Email" required>
+                    <textarea placeholder="Сообщение" required></textarea>
+                    <button type="submit" class="btn">Отправить</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer><p>© Lil2DrillX 2026</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>
